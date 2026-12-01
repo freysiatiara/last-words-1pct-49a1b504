@@ -16,6 +16,10 @@ OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
 
 def main():
+    if not LINE or "\n" in LINE or "\r" in LINE or len(LINE) > 200:
+        raise ValueError(
+            "entry line must be a single non-empty line of at most 200 characters"
+        )
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
